@@ -1,6 +1,7 @@
 import test, { expect } from "@playwright/test";
 import path from "path";
 
+/*
 test('Herokuapp File download test',async({page}) =>{
     await page.goto('https://the-internet.herokuapp.com/')
     expect(await page.title()).toContain('The Internet')
@@ -15,4 +16,23 @@ test('Herokuapp File download test',async({page}) =>{
     const filename = download.suggestedFilename()
     const savepath = path.join(__dirname,'download',filename);
     await download.saveAs(savepath)
+})*/
+
+test('Check for file upload',async({page}) => {
+    await page.goto("https://the-internet.herokuapp.com/")
+    expect(await page.title()).toContain('')
+    await page.getByRole("link",{name:'File Upload'}).click()
+    
+    await page.getByRole("button",{name:'Choose File'}).setInputFiles('C:\\Users\\Bharath\\Desktop\\Bharath\\other\\Resume\\2026\\VideoEditing\\bg1.jpg')
+    await page.getByRole("button", {name:'Upload'}).click()
+
+    await expect(page.getByText('File Uploaded!')).toBeVisible()
+    await expect(page.locator('#uploaded-files')).toContainText('bg1.jpg')
+})
+
+test('check for empty file upload',async({page}) => {
+    await page.goto('https://the-internet.herokuapp.com/')
+    await page.getByRole("button",{name:'Upload'}).click()
+    await expect(page.locator("#upload-error")).toHaveText('No file was chosen. Please choose a file to upload.')
+    await expect(page.getByText('Internal Server Error')).toBeVisible()
 })
