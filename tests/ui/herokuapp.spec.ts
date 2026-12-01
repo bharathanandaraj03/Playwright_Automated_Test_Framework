@@ -1,5 +1,5 @@
 import test, { expect } from "@playwright/test";
-import path from "path";
+//import path from "path";
 
 /*
 test('Herokuapp File download test',async({page}) =>{
@@ -46,4 +46,13 @@ test('check for Negative file uploads',async({page}) => {
     await expect(page.locator("#upload-error")).toHaveText('Files can be up to 2 MB.')
     await expect(page.getByText('File too large')).toBeVisible()
     
+})
+
+test('check for add delete elements',async({page}) => {
+    await page.goto('https://the-internet.herokuapp.com/add_remove_elements/')
+    await page.getByRole("button",{name:'Add Element'}).click()
+    await page.getByRole("button",{name:'Add Element'}).click()
+
+    await expect(page.getByRole("button", {name:'Delete'})).toHaveCount(2)
+
 })
