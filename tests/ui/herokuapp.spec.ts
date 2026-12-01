@@ -23,16 +23,27 @@ test('Check for file upload',async({page}) => {
     expect(await page.title()).toContain('')
     await page.getByRole("link",{name:'File Upload'}).click()
     
-    await page.getByRole("button",{name:'Choose File'}).setInputFiles('C:\\Users\\Bharath\\Desktop\\Bharath\\other\\Resume\\2026\\VideoEditing\\bg1.jpg')
+    await page.getByRole("button",{name:'Choose File'}).setInputFiles('.\\src\\data\\bg1.jpg')
     await page.getByRole("button", {name:'Upload'}).click()
 
     await expect(page.getByText('File Uploaded!')).toBeVisible()
     await expect(page.locator('#uploaded-files')).toContainText('bg1.jpg')
 })
 
-test('check for empty file upload',async({page}) => {
-    await page.goto('https://the-internet.herokuapp.com/')
+test('check for Negative file uploads',async({page}) => {
+    await page.goto('https://the-internet.herokuapp.com/upload')
     await page.getByRole("button",{name:'Upload'}).click()
+    
+    //Empty File upload
     await expect(page.locator("#upload-error")).toHaveText('No file was chosen. Please choose a file to upload.')
     await expect(page.getByText('Internal Server Error')).toBeVisible()
+    await page.getByRole("link",{name:'Back to the File Uploader'}).click()
+
+    //File greater in size
+    await page.getByRole("button",{name:"Choose File"}).setInputFiles('.\\src\\data\\animal_print.docx')
+    await page.getByRole("button",{name:'upload'}).click()
+
+    await expect(page.locator("#upload-error")).toHaveText('Files can be up to 2 MB.')
+    await expect(page.getByText('File too large')).toBeVisible()
+    
 })
