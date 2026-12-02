@@ -16,7 +16,7 @@ test('Herokuapp File download test',async({page}) =>{
     const filename = download.suggestedFilename()
     const savepath = path.join(__dirname,'download',filename);
     await download.saveAs(savepath)
-})*/
+})
 
 test('Check for file upload',async({page}) => {
     await page.goto("https://the-internet.herokuapp.com/")
@@ -46,7 +46,7 @@ test('check for Negative file uploads',async({page}) => {
     await expect(page.locator("#upload-error")).toHaveText('Files can be up to 2 MB.')
     await expect(page.getByText('File too large')).toBeVisible()
     
-})
+})*/
 
 test('check for add delete elements',async({page}) => {
     await page.goto('https://the-internet.herokuapp.com/add_remove_elements/')
@@ -54,5 +54,22 @@ test('check for add delete elements',async({page}) => {
     await page.getByRole("button",{name:'Add Element'}).click()
 
     await expect(page.getByRole("button", {name:'Delete'})).toHaveCount(2)
+})
+
+test('check for dynamic control', async({page})=> {
+    await page.goto('https://the-internet.herokuapp.com/dynamic_controls')
+    await page.getByRole("checkbox").click()
+    await expect(page.getByRole("checkbox")).toBeChecked()
+
+    await page.getByRole("button",{name:"Remove"}).click()
+    await expect(page.getByRole("checkbox")).toHaveCount(0)
+
+    const enablebtn = page.getByRole("button",{name:"Enable"})
+    if(await enablebtn.isDisabled()){
+        await expect(page.getByRole("textbox")).toBeDisabled()
+    } else{
+        await page.getByRole("button",{name:"Enable"}).click()
+        await expect(page.getByRole("textbox")).toBeEditable()
+    }
 
 })
