@@ -73,3 +73,16 @@ test('check for dynamic control', async({page})=> {
     }
 
 })
+
+
+test('Check for custom drop down handling', async({page})=> {
+    await page.goto("https://the-internet.herokuapp.com/")
+     expect(await page.title()).toContain('The Internet')
+
+    await page.getByRole("link",{name:'Custom Dropdown'}).click()
+    await expect(page.getByRole("heading",{name:'Custom Dropdown'})).toBeVisible()
+    await page.getByRole("combobox",{name:'Fruit'}).click()
+    await page.getByRole("option",{name:'Apple'}).click()
+    await expect(page.locator("#result")).toHaveText("Selected: apple")
+
+})
